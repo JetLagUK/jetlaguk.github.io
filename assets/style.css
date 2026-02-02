@@ -1,50 +1,285 @@
-body {
-  font-family: Arial, sans-serif;
-  margin: 0;
-  padding: 0;
-  background-color: #f9f9f9;
-  color: #333;
+:root {
+  --brand-blue: #202F40;
+  --brand-blue-dark: #141d29;
+  --bg-page: #f9f9f9;
+  --text-main: #222222;
+  --text-muted: #667085;
+  --accent: #f5c842;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --shadow-soft: 0 10px 25px rgba(0, 0, 0, 0.05);
 }
 
-header.site-header, footer.site-footer {
-  background-color: #222;
-  color: #fff;
-  padding: 1em;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: #0b63ce;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:hover,
+a:focus-visible {
+  color: #08458f;
+}
+
+.site-header,
+.site-footer,
+main {
+  padding-inline: 1.5rem;
+}
+
+.site-header-inner,
+.page-inner,
+.site-footer-inner {
+  max-width: 1100px;
+  margin-inline: auto;
+}
+
+.site-header {
+  background-color: var(--brand-blue);
+  color: #ffffff;
+  padding-block: 1.4rem 0.3rem;
+  border-bottom: 3px solid var(--brand-blue-dark);
+}
+
+.site-header-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.site-header h1,
+.site-header h1 a {
+  margin: 0;
+  font-size: clamp(1.6rem, 2vw + 1rem, 2rem);
+  letter-spacing: 0.03em;
+  text-align: center;
+}
+
+.site-header a {
+  color: inherit;
+  text-decoration: none;
 }
 
 .navbar {
-  background: #333;
-  padding: 1rem;
+  background: var(--brand-blue);
 }
-.nav li {
+
+.nav {
   list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  gap: 0.25rem;
+}
+
+.nav-item {
   position: relative;
 }
+
 .nav a {
-  color: white;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: #ffffff;
   text-decoration: none;
-  padding: 0.5rem 1rem;
-  display: block;
+  padding: 0.8rem 1.1rem;
+  font-size: 0.95rem;
+  border-radius: var(--radius-sm);
+  transition:
+    background-color 0.16s ease,
+    color 0.16s ease,
+    transform 0.12s ease;
 }
+
+.nav a:hover,
+.nav a:focus-visible {
+  background-color: #30445c;
+  transform: translateY(-1px);
+  outline: none;
+}
+
 .dropdown-menu {
   display: none;
   position: absolute;
-  background: #444;
-  min-width: 160px;
+  top: 100%;
+  left: 0;
+  margin-top: 0.25rem;
+  padding: 0.4rem 0;
+  background: var(--brand-blue);
+  border-radius: var(--radius-sm);
+  min-width: 190px;
+  box-shadow: var(--shadow-soft);
   z-index: 1000;
 }
+
+.dropdown-menu li {
+  list-style: none;
+}
+
+.dropdown-menu a {
+  width: 100%;
+  border-radius: 0;
+  padding: 0.55rem 1rem;
+  font-size: 0.92rem;
+}
+
 .dropdown:hover > .dropdown-menu,
 .dropdown-submenu:hover > .dropdown-menu {
   display: block;
 }
+
 .dropdown-submenu {
   position: relative;
 }
+
 .dropdown-submenu > .dropdown-menu {
   top: 0;
   left: 100%;
+  margin-left: 0.15rem;
 }
 
 main {
-  padding: 2em;
+  flex: 1 0 auto;
+  padding-block: 2rem 3rem;
+}
+
+.page-inner {
+  background: #ffffff;
+  padding: 2rem clamp(1.5rem, 4vw, 3rem);
+  border-radius: var(--radius-md);
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.2), var(--shadow-soft);
+}
+
+main h1 {
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+  font-size: clamp(1.6rem, 2.2vw + 1rem, 2.2rem);
+}
+
+main h2 {
+  margin-top: 2rem;
+  margin-bottom: 0.5rem;
+  font-size: 1.3rem;
+}
+
+main h3 {
+  margin-top: 1.4rem;
+  margin-bottom: 0.35rem;
+  font-size: 1.1rem;
+}
+
+main p {
+  margin: 0.4rem 0 0.9rem;
+  max-width: 70ch;
+}
+
+main ul,
+main ol {
+  padding-left: 1.4rem;
+  margin: 0.4rem 0 1rem;
+  max-width: 70ch;
+}
+
+main li + li {
+  margin-top: 0.25rem;
+}
+
+code {
+  font-family: ui-monospace, monospace;
+  font-size: 0.9em;
+  background: #f3f4f6;
+  padding: 0.08em 0.25em;
+  border-radius: 3px;
+}
+
+.site-footer {
+  background-color: var(--brand-blue);
+  color: #ffffff;
+  padding-block: 1rem 1.1rem;
+  flex-shrink: 0;
+}
+
+.site-footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.9rem;
+}
+
+.site-footer-inner::before {
+  content: "Fan-made JetLag UK & Ireland tools";
+  opacity: 0.8;
+}
+
+.site-footer a {
+  color: #f3f4ff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (min-width: 768px) {
+  .site-header {
+    padding-block: 1.6rem 0.6rem;
+  }
+
+  .site-header-inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .site-header h1 {
+    text-align: left;
+  }
+}
+
+@media (max-width: 640px) {
+  .nav {
+    flex-wrap: wrap;
+  }
+
+  .dropdown-menu,
+  .dropdown-submenu > .dropdown-menu {
+    position: static;
+    display: none;
+    box-shadow: none;
+    margin: 0;
+  }
+
+  .dropdown:hover > .dropdown-menu,
+  .dropdown-submenu:hover > .dropdown-menu {
+    display: block;
+  }
+
+  .page-inner {
+    padding-inline: 1.25rem;
+  }
 }
